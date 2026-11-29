@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Rafat Sarker | Network & DevOps Engineer</title>
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f4c81;
+      --accent: #0284c7;
+      --border: #e2e8f0;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #7dd3fc;
+      --border: #1e293b;
+      --badge-bg: #1e293b;
+      --badge-text: #38bdf8;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    /* Top Action Bar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    body.dark .btn {
+      color: #0f172a;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    body.dark .btn-outline {
+      color: var(--text);
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 30px auto;
+      background: var(--surface);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Header Section */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c81 100%);
+      color: #ffffff;
+      padding: 40px 45px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .header-info h1 {
+      font-size: 2.1rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .header-info .subtitle {
+      font-size: 1.15rem;
+      color: #7dd3fc;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .contact-grid a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    .contact-grid a:hover {
+      text-decoration: underline;
+    }
+
+    /* Layout Content */
+    .content {
+      padding: 36px 45px;
+    }
+
+    section {
+      margin-bottom: 32px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .summary {
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    /* Experience Items */
+    .exp-item {
+      margin-bottom: 24px;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .exp-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .exp-date {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .exp-company {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    ul.resp-list {
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+
+    ul.resp-list li {
+      margin-bottom: 5px;
+    }
+
+    /* Two Column Grid for Skills & Certs */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .cert-list {
+      list-style: none;
+      font-size: 0.92rem;
+    }
+
+    .cert-list li {
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .cert-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Education Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* References */
+    .ref-card {
+      background: var(--bg);
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .ref-card strong {
+      font-size: 1rem;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Editable highlight */
+    [contenteditable="true"] {
+      outline: 2px dashed var(--accent);
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 768px) {
+      header, .content {
+        padding: 24px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        margin: 0;
+        max-width: 100%;
+      }
+      header {
+        background: #0f4c81 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 24px 30px;
+      }
+      .content {
+        padding: 20px 30px;
+      }
+      section {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="btn btn-outline" onclick="toggleTheme()">Toggle Dark / Light</button>
+    <button class="btn btn-outline" id="editBtn" onclick="toggleEdit()">Edit Mode: OFF</button>
+    <button class="btn" onclick="window.print()">Download / Print PDF</button>
+    <button class="btn" onclick="exportHTML()">Export Updated HTML</button>
+  </div>
+
+  <div class="container" id="cv-root">
+    <header>
+      <div class="header-info">
+        <h1 class="editable">MD RAFAT SARKER</h1>
+        <div class="subtitle editable">Network &amp; DevOps Engineer</div>
+        <div class="contact-grid">
+          <span class="editable">📍 House-5, Road 4A, Sector-5, Uttara, Dhaka</span>
+          <span class="editable">📞 01776562989</span>
+          <span class="editable">✉️ <a href="mailto:rafatsarker@gmail.com">rafatsarker@gmail.com</a></span>
+          <span>🔗 <a href="https://www.linkedin.com/in/rafat-sarker/" target="_blank">linkedin.com/in/rafat-sarker</a></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Career Objective -->
+      <section>
+        <h2>Career Objective</h2>
+        <p class="summary editable">
+          To leverage my expertise in IP/MPLS network engineering and DevOps to deliver scalable, automated, high-performance infrastructure solutions while continuously advancing in cloud-native technologies and modern network automation.
+        </p>
+      </section>
+
+      <!-- Core Competencies -->
+      <section>
+        <h2>Core Technical Skills</h2>
+        <div class="badges editable">
+          <span class="badge">IP/MPLS Routing &amp; Switching</span>
+          <span class="badge">Cisco IOS XR / NCS 540</span>
+          <span class="badge">BGP / OSPF / ISIS / LACP / QinQ</span>
+          <span class="badge">GPON / Huawei OLT</span>
+          <span class="badge">MPLS L2/L3 VPN</span>
+          <span class="badge">Linux Administration (RHCSA)</span>
+          <span class="badge">Docker &amp; Kubernetes (CKA)</span>
+          <span class="badge">AWS Cloud Architecture</span>
+          <span class="badge">CI/CD (Jenkins &amp; GitHub Actions)</span>
+          <span class="badge">Git &amp; GitHub</span>
+          <span class="badge">SNMP / MRTG / Network Monitoring</span>
+        </div>
+      </section>
+
+      <!-- Professional Experience -->
+      <section>
+        <h2>Professional Experience</h2>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title editable">Sr. Engineer | IP Transmission Network, Technology</span>
+            <span class="exp-date editable">July 2025 – Present</span>
+          </div>
+          <div class="exp-company editable">Fiber@Home Limited</div>
+          <ul class="resp-list editable">
+            <li>Plan, design, and optimize nationwide IP/MPLS networks and telecom 3G/LTE transmission solutions.</li>
+            <li>Develop network expansion plans, prepare BoQ, HLD, LLD, and Method of Procedures (MOP).</li>
+            <li>Provision end-to-end MPLS L2/L3 VPN services for ISP and telecom clients and configure routers for rollout and migration.</li>
+            <li>Design, integrate, and maintain Huawei GPON OLT high-speed access networks.</li>
+            <li>Migrate traditional TDM networks to TDM over IP, perform capacity planning, KPI analysis, and risk assessment.</li>
+            <li>Provide 1st and 2nd line technical support, upgrade router/switch/OLT OS, resolve ROMMON issues, and execute fallback strategies.</li>
+            <li>Monitor nationwide network health using SNMPC, MRTG, and CLI tools; participate in CAB/Pre-CAB change management.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title editable">Engineer | IP Transmission Network, Technology</span>
+            <span class="exp-date editable">May 2022 – July 2025</span>
+          </div>
+          <div class="exp-company editable">Fiber@Home Limited</div>
+          <ul class="resp-list editable">
+            <li>Planned, designed, and optimized nationwide IP/MPLS networks and supported 3G/LTE telecom network deployments.</li>
+            <li>Provisioned MPLS L2/L3 VPN services, prepared router configurations for network expansion, and designed GPON access networks.</li>
+            <li>Monitored network KPIs, conducted capacity planning and risk analysis, and participated in CAB/Pre-CAB change reviews.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <span class="exp-title editable">Engineer | Information Technology</span>
+            <span class="exp-date editable">February 2021 – May 2022</span>
+          </div>
+          <div class="exp-company editable">Digicon Technologies Limited</div>
+          <ul class="resp-list editable">
+            <li>Installed, configured, and maintained enterprise hardware, software, and network systems.</li>
+            <li>Supported and maintained Vicidial and Avaya call center infrastructure alongside system patches and security configurations.</li>
+            <li>Monitored system utilization, performed capacity planning, and coordinated with vendors and IT teams for ticket resolution.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Courses & Certifications -->
+      <section>
+        <h2>Courses &amp; Certifications</h2>
+        <div class="grid-2">
+          <ul class="cert-list editable">
+            <li><strong>Master DevOps Engineering Course</strong> – Daffodil International Professional Training</li>
+            <li><strong>Certified Kubernetes Administrator (CKA)</strong></li>
+            <li><strong>Docker Certified Associate (DCA)</strong></li>
+            <li><strong>AWS Certified Solutions Architect</strong></li>
+            <li><strong>CI/CD Pipelines with Jenkins</strong></li>
+          </ul>
+          <ul class="cert-list editable">
+            <li><strong>RHCSA</strong> – Red Hat Certified System Administrator</li>
+            <li><strong>CCNA (R&amp;S)</strong> – Cisco Certified Network Associate</li>
+            <li><strong>Advanced Routing &amp; MikroTik</strong> – bdNOG 20</li>
+            <li><strong>Git and GitHub for DevOps Engineer</strong></li>
+            <li><strong>Linux for DevOps &amp; Cloud Engineer</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section>
+        <h2>Educational Qualifications</h2>
+        <table class="editable">
+          <thead>
+            <tr>
+              <th>Degree</th>
+              <th>Major / Group</th>
+              <th>Institution</th>
+              <th>Result</th>
+              <th>Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B.Sc.</td>
+              <td>Electrical &amp; Electronic Engineering</td>
+              <td>AIUB, Bangladesh</td>
+              <td>3.10 / 4.00</td>
+              <td>2020</td>
+            </tr>
+            <tr>
+              <td>HSC</td>
+              <td>Science</td>
+              <td>B.N. School &amp; College, Khulna</td>
+              <td>4.60 / 5.00</td>
+              <td>2014</td>
+            </tr>
+            <tr>
+              <td>SSC</td>
+              <td>Science</td>
+              <td>B.N. School &amp; College, Khulna</td>
+              <td>4.81 / 5.00</td>
+              <td>2012</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- References -->
+      <section>
+        <h2>References</h2>
+        <div class="grid-2 editable">
+          <div class="ref-card">
+            <strong>Md. Mizanur Rahman</strong>
+            Assistant General Manager, IP Transmission Network<br />
+            Fiber@Home Limited<br />
+            Phone: +8801847102206<br />
+            Email: mizanur.rahman@fiberathome.net
+          </div>
+          <div class="ref-card">
+            <strong>Mithun Dey</strong>
+            Assistant General Manager, Information Technology<br />
+            Digicon Technologies Limited<br />
+            Phone: +8801678-665047<br />
+            Email: mithun.dey@digicontechnologies.com
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    let isEditing = false;
+    function toggleEdit() {
+      isEditing = !isEditing;
+      const btn = document.getElementById('editBtn');
+      btn.textContent = isEditing ? 'Edit Mode: ON' : 'Edit Mode: OFF';
+      document.querySelectorAll('.editable').forEach(el => {
+        el.contentEditable = isEditing;
+      });
+    }
+
+    function exportHTML() {
+      if (isEditing) toggleEdit();
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+    }
+  </script>
+</body>
+</html>
